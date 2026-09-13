@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+<meta name="theme-color" content="#0E7C3A" />
+<meta name="msapplication-TileColor" content="#0E7C3A" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>ExpertWaveIndia (EWI) — We Engineer Virality. Premium Instagram Script Agency.</title>
+<meta name="description" content="ExpertWaveIndia (EWI) — India's premium Instagram scriptwriting agency. 112+ expert writers, 4+ years, 300% avg. reach growth. Daily scripts engineered for virality." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ewi: {
+            green: '#0B7A38', emerald: '#0FA968', mint: '#B4F0CC',
+            deep: '#064E26', ink: '#0A0A0A', smoke: '#1A1A1A',
+            muted: '#5F6B66', cream: '#FBFCF8',
+          }
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          sans: ['Inter', 'sans-serif'],
+          display: ['"Space Grotesk"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  * { -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #FBFCF8;
+    color: #0A0A0A;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #EEF4ED; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0B7A38 0%, #064E26 100%);
+    border-radius: 999px;
+    border: 2px solid #F0F4ED;
+  }
+  ::selection { background: rgba(14,124,58,0.2); color: #064E26; }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #0B7A38 0%, #0FA968 50%, #064E26 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .text-balance { text-wrap: balance; }
+
+  /* ===== GLASS ===== */
+  .glass {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 1px 0 rgba(255,255,255,1) inset, 0 8px 32px rgba(10,10,10,0.06);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 1px 0 rgba(255,255,255,1) inset, 0 12px 40px rgba(10,10,10,0.08);
+  }
+  .glass-tint {
+    background: linear-gradient(135deg, rgba(11,122,56,0.07) 0%, rgba(255,255,255,0.65) 50%, rgba(11,122,56,0.05) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(11,122,56,0.2);
+  }
+  .glass-card {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 1px 0 rgba(255,255,255,1) inset, 0 20px 60px -12px rgba(11,122,56,0.14), 0 8px 24px rgba(10,10,10,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s cubic-bezier(0.22,1,0.36,1);
+  }
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 0 rgba(255,255,255,1) inset, 0 32px 80px -16px rgba(14,124,58,0.2), 0 12px 32px rgba(10,10,10,0.08);
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(11,122,56,0.55), transparent);
+  }
+
+  /* ===== PRELOADER ===== */
+  .preloader {
+    position: fixed; inset: 0; z-index: 99999;
+    background: #FAFBF7;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; overflow: hidden;
+  }
+  .preloader-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(14,124,58,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14,124,58,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%);
+  }
+  .preloader-glow {
+    position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(11,122,56,0.28) 0%, transparent 60%);
+    filter: blur(40px); top: 50%; left: 50%;
+    transform: translate(-50%, -50%); opacity: 0;
+  }
+  .preloader-counter {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 20vw, 14rem);
+    font-weight: 800; line-height: 0.9;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #0A0A0A 0%, #0B7A38 50%, #064E26 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    position: relative; z-index: 2;
+  }
+  .preloader-logo {
+    position: absolute; width: 100px; height: 100px;
+    border-radius: 50%; object-fit: cover;
+    opacity: 0; z-index: 3;
+  }
+  .preloader-label {
+    position: absolute; bottom: 8%;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: #6B7280; z-index: 2;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .preloader-label::before, .preloader-label::after {
+    content: ''; width: 32px; height: 1px;
+    background: rgba(14,124,58,0.4);
+  }
+  .preloader-bar {
+    position: absolute; bottom: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, #0B7A38 0%, #0FA968 100%);
+    width: 0%; box-shadow: 0 0 16px rgba(14,124,58,0.7);
+  }
+
+  /* ===== HERO 3D SCENE — REAL DEPTH ===== */
+  .hero-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1500px;
+    perspective-origin: 50% 40%;
+  }
+  .hero-3d-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.2s cubic-bezier(0.22,1,0.36,1);
+    will-change: transform;
+  }
+
+  .layer-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) translateZ(-400px);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(12rem, 32vw, 28rem);
+    line-height: 0.85;
+    letter-spacing: -0.08em;
+    color: rgba(11, 122, 56, 0.09);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .layer-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) translateZ(-300px);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(11,122,56,0.42) 0%, transparent 60%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  /* ===== 3D PHONE MOCKUP ===== */
+  .phone-3d {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) translateZ(0);
+    transform-style: preserve-3d;
+    width: 280px;
+    height: 560px;
+  }
+  @media (min-width: 768px) {
+    .phone-3d { width: 300px; height: 600px; }
+  }
+
+  .phone-frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 44px;
+    background: linear-gradient(135deg, #1A1A1A 0%, #0A0A0A 100%);
+    padding: 12px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.1) inset,
+      0 0 0 2px rgba(11,122,56,0.22),
+      0 60px 120px -30px rgba(11,122,56,0.42),
+      0 30px 60px -20px rgba(10,10,10,0.3);
+    transform: translateZ(50px);
+    transform-style: preserve-3d;
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 32px;
+    background: linear-gradient(180deg, #FAFBF7 0%, #FFFFFF 100%);
+    overflow: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 100px; height: 24px;
+    background: #0A0A0A;
+    border-radius: 999px;
+    z-index: 10;
+  }
+
+  .phone-status {
+    position: absolute;
+    top: 12px; left: 0; right: 0;
+    padding: 8px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 600; color: #0A0A0A;
+    transform: translateZ(20px);
+    z-index: 11;
+  }
+
+  .phone-ig-header {
+    position: absolute;
+    top: 48px; left: 0; right: 0;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    transform: translateZ(40px);
+    z-index: 12;
+    border-bottom: 1px solid rgba(14,124,58,0.08);
+  }
+  .phone-ig-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0B7A38, #0FA968);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 12px;
+    ring: 2px solid white;
+    box-shadow: 0 0 0 2px #0E7C3A;
+  }
+  .phone-ig-user {
+    font-size: 12px; font-weight: 700; color: #0A0A0A;
+  }
+  .phone-ig-follow {
+    margin-left: auto;
+    font-size: 11px; font-weight: 700; color: #0B7A38;
+  }
+
+  .phone-reel-area {
+    position: absolute;
+    top: 96px; left: 0; right: 0; bottom: 80px;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(11,122,56,0.32) 0%, transparent 60%),
+      linear-gradient(135deg, #064E26 0%, #0B7A38 50%, #0FA968 100%);
+    transform: translateZ(30px);
+    overflow: hidden;
+  }
+  .phone-reel-area::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .phone-script-overlay {
+    position: absolute;
+    top: 120px; left: 14px; right: 14px;
+    transform: translateZ(60px);
+    z-index: 14;
+  }
+  .phone-script-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .phone-script-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #0FA968;
+    animation: ticker-pulse 1.4s ease-in-out infinite;
+  }
+  .phone-script-hook {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(11,122,56,0.22);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+  .phone-script-hook-label {
+    font-size: 8px; font-weight: 700; color: #0B7A38;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .phone-script-hook-text {
+    font-size: 11px; font-weight: 700; color: #0A0A0A;
+    line-height: 1.3;
+  }
+
+  .phone-actions {
+    position: absolute;
+    right: 10px; bottom: 100px;
+    display: flex; flex-direction: column; gap: 14px;
+    transform: translateZ(70px);
+    z-index: 15;
+  }
+  .phone-action {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: white;
+  }
+  .phone-action-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+  .phone-action-count {
+    font-size: 9px; font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  .phone-caption {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 90px;
+    transform: translateZ(55px);
+    z-index: 14;
+    color: white;
+    font-size: 10px; font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    line-height: 1.4;
+  }
+  .phone-caption-user { font-weight: 800; }
+
+  .phone-nav-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(14,124,58,0.08);
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 0 20px;
+    transform: translateZ(45px);
+    z-index: 16;
+  }
+  .phone-nav-item {
+    width: 24px; height: 24px;
+    color: #6B7280;
+  }
+  .phone-nav-item.active { color: #0B7A38; }
+
+  /* ===== FLOATING 3D CARDS AROUND PHONE ===== */
+  .float-3d-card {
+    position: absolute;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(11,122,56,0.22);
+    box-shadow: 0 12px 32px -8px rgba(11,122,56,0.28), 0 4px 12px rgba(10,10,10,0.08);
+    display: flex; align-items: center; gap: 8px;
+    will-change: transform;
+  }
+
+  /* ===== MESH BLOBS ===== */
+  .mesh-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); will-change: transform;
+  }
+  .mesh-blob-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(11,122,56,0.38) 0%, transparent 70%);
+    top: -10%; left: -10%;
+  }
+  .mesh-blob-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(180,240,204,0.55) 0%, transparent 70%);
+    top: 30%; right: -10%;
+  }
+  .mesh-blob-3 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(11,122,56,0.22) 0%, transparent 70%);
+    bottom: -10%; left: 30%;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.875rem 1.75rem; border-radius: 999px;
+    background: linear-gradient(135deg, #0B7A38 0%, #064E26 100%);
+    color: #FFFFFF; font-weight: 700; font-size: 0.875rem;
+    letter-spacing: -0.01em;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 8px 24px -6px rgba(11,122,56,0.55), 0 2px 6px rgba(11,122,56,0.28);
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s cubic-bezier(0.22,1,0.36,1);
+    overflow: hidden;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 14px 32px -6px rgba(11,122,56,0.62), 0 4px 12px rgba(11,122,56,0.38);
+  }
+  .btn-primary:active { transform: translateY(0) scale(0.98); }
+  .btn-primary::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    transition: left 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .btn-primary:hover::before { left: 100%; }
+
+  .btn-ghost {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.875rem 1.75rem; border-radius: 999px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(11,122,56,0.28);
+    color: #0A0A0A; font-weight: 600; font-size: 0.875rem;
+    transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .btn-ghost:hover {
+    background: rgba(11,122,56,0.09);
+    border-color: rgba(11,122,56,0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px -8px rgba(11,122,56,0.28);
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 100;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 12px 32px -8px rgba(37,211,102,0.5), 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .wa-float::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: rgba(37,211,102,0.6);
+    animation: wa-pulse 2.4s cubic-bezier(0.22,1,0.36,1) infinite;
+    z-index: -1;
+  }
+  .wa-float::after {
+    content: ''; position: absolute; inset: -8px; border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(16px);
+    z-index: -2;
+  }
+  @keyframes wa-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.5); opacity: 0; }
+  }
+  .wa-float:hover { transform: scale(1.08) rotate(4deg); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes ticker-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  .ticker-dot { animation: ticker-pulse 1.4s ease-in-out infinite; }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-soft { animation: float-soft 5s ease-in-out infinite; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee { animation: marquee 40s linear infinite; }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 24s linear infinite; }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* ===== PRICING PREMIUM ===== */
+  .pricing-card {
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s cubic-bezier(0.22,1,0.36,1);
+    will-change: transform;
+  }
+  .pricing-card:hover { transform: translateY(-8px); }
+  .pricing-card.featured {
+    border-color: rgba(14,124,58,0.5) !important;
+    box-shadow: 0 32px 80px -16px rgba(14,124,58,0.35), 0 16px 32px -8px rgba(14,124,58,0.2) !important;
+  }
+  .pricing-card.featured:hover { transform: translateY(-12px) scale(1.02); }
+
+  .pricing-scroll::-webkit-scrollbar { display: none; }
+  .pricing-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  .pricing-card-snap { scroll-snap-align: center; }
+
+  .feature-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid rgba(14,124,58,0.06);
+  }
+  .feature-row:last-child { border-bottom: none; }
+  .feature-icon-wrap {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-icon-wrap.on {
+    background: linear-gradient(135deg, #0B7A38, #0FA968);
+    box-shadow: 0 4px 12px -2px rgba(11,122,56,0.42);
+  }
+  .feature-icon-wrap.off {
+    background: rgba(107,114,128,0.1);
+    border: 1px solid rgba(107,114,128,0.15);
+  }
+  .feature-text.on { color: #0A0A0A; font-weight: 500; }
+  .feature-text.off { color: rgba(107,114,128,0.6); text-decoration: line-through; text-decoration-color: rgba(107,114,128,0.3); }
+
+  /* ===== UTILS ===== */
+  .ease-premium { transition-timing-function: cubic-bezier(0.22,1,0.36,1); }
+  .glass-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(11,122,56,0.32), transparent);
+  }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  body.preloading { overflow: hidden; }
+  body.preloading .main-content { opacity: 0; }
+  .main-content { opacity: 1; transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1); }
+
+  @media (max-width: 768px) {
+    .phone-3d { transform: translate(-50%, -50%) translateZ(0) scale(0.85); }
+    .layer-bg-text { font-size: 10rem; }
+  }
+</style>
+</head>
+
+<body class="preloading">
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" id="preloader">
+  <div class="preloader-grid"></div>
+  <div class="preloader-glow" id="preloaderGlow"></div>
+  <div class="preloader-counter" id="preloaderCounter">00</div>
+  <img src="https://i.ibb.co/qYBTdbfp/34249-modified.png" alt="EWI Logo" class="preloader-logo" id="preloaderLogo" />
+  <div class="preloader-label">ExpertWaveIndia · Engineering Virality</div>
+  <div class="preloader-bar" id="preloaderBar"></div>
+</div>
+
+<div class="main-content" id="mainContent">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-3xl">
+  <div class="glass-strong rounded-full px-3 py-2.5 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 pl-1.5 pr-3">
+      <div class="relative">
+        <img src="https://i.ibb.co/qYBTdbfp/34249-modified.png" alt="EWI" class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow-md" />
+        <span class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-ewi-green ring-2 ring-white">
+          <span class="absolute inset-0 rounded-full bg-ewi-green/60 animate-ping"></span>
+        </span>
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="text-[13px] font-bold text-ewi-ink tracking-tight">ExpertWaveIndia</span>
+        <span class="text-[9px] font-semibold text-ewi-green tracking-[0.18em] uppercase mt-0.5">EWI · Virality Engine</span>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="#advantage" class="px-3 py-2 text-[13px] font-medium text-ewi-ink/70 hover:text-ewi-green transition-colors rounded-full hover:bg-ewi-green/8">Advantage</a>
+      <a href="#services" class="px-3 py-2 text-[13px] font-medium text-ewi-ink/70 hover:text-ewi-green transition-colors rounded-full hover:bg-ewi-green/8">Services</a>
+      <a href="#pricing" class="px-3 py-2 text-[13px] font-medium text-ewi-ink/70 hover:text-ewi-green transition-colors rounded-full hover:bg-ewi-green/8">Pricing</a>
+      <a href="#contact" class="px-3 py-2 text-[13px] font-medium text-ewi-ink/70 hover:text-ewi-green transition-colors rounded-full hover:bg-ewi-green/8">Contact</a>
+    </div>
+    <a href="#pricing" class="btn-primary !py-2 !px-4 !text-[12px] group">
+      <span>Get Started</span>
+      <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+    </a>
+    <button id="mobileMenuBtn" class="md:hidden w-9 h-9 rounded-full bg-ewi-green/10 inline-flex items-center justify-center text-ewi-deep ml-1" aria-label="Open menu">
+      <i data-lucide="menu" class="w-4 h-4"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div id="mobileDrawerBackdrop" class="fixed inset-0 z-[55] bg-ewi-ink/40 backdrop-blur-sm md:hidden opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<div id="mobileDrawer" class="fixed top-0 right-0 bottom-0 z-[56] w-[80%] max-w-xs glass-strong shadow-2xl md:hidden flex flex-col translate-x-full transition-transform duration-500 ease-premium">
+  <div class="flex items-center justify-between p-5 border-b border-ewi-green/15">
+    <div class="flex items-center gap-2">
+      <img src="https://i.ibb.co/qYBTdbfp/34249-modified.png" alt="EWI" class="w-8 h-8 rounded-full" />
+      <span class="font-bold text-ewi-ink text-sm">ExpertWaveIndia</span>
+    </div>
+    <button id="closeMobileDrawer" class="w-9 h-9 rounded-full bg-ewi-ink/5 inline-flex items-center justify-center">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+  <nav class="flex-1 p-5 flex flex-col gap-1">
+    <a href="#advantage" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-ewi-ink hover:bg-ewi-green/8 transition-colors">
+      <span class="font-medium text-sm">Advantage</span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-muted"></i>
+    </a>
+    <a href="#services" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-ewi-ink hover:bg-ewi-green/8 transition-colors">
+      <span class="font-medium text-sm">Services</span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-muted"></i>
+    </a>
+    <a href="#pricing" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-ewi-ink hover:bg-ewi-green/8 transition-colors">
+      <span class="font-medium text-sm">Pricing</span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-muted"></i>
+    </a>
+    <a href="#contact" class="mobile-link flex items-center justify-between px-4 py-3.5 rounded-2xl text-ewi-ink hover:bg-ewi-green/8 transition-colors">
+      <span class="font-medium text-sm">Contact</span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-muted"></i>
+    </a>
+  </nav>
+  <div class="p-5 border-t border-ewi-green/15">
+    <a href="#pricing" class="mobile-link btn-primary w-full justify-center">
+      Get Started
+      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+</div>
+
+<!-- ===== HERO WITH REAL 3D SCENE ===== -->
+<section id="top" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+  <!-- Mesh background -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="mesh-blob mesh-blob-1" id="blob1"></div>
+    <div class="mesh-blob mesh-blob-2" id="blob2"></div>
+    <div class="mesh-blob mesh-blob-3" id="blob3"></div>
+    <div class="absolute inset-0" style="background-image: linear-gradient(to right, rgba(14,124,58,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,124,58,0.05) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">
+
+      <!-- LEFT: Content -->
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-tint">
+          <span class="relative flex items-center justify-center w-2 h-2">
+            <span class="absolute inset-0 rounded-full bg-ewi-green animate-ping opacity-60"></span>
+            <span class="relative w-2 h-2 rounded-full bg-ewi-green"></span>
+          </span>
+          <span class="text-[11px] font-bold text-ewi-deep tracking-[0.18em] uppercase">India's #1 Instagram Script Agency</span>
+        </div>
+
+        <h1 class="mt-6 font-display font-bold tracking-[-0.04em] leading-[0.95] text-[2.4rem] sm:text-[3.4rem] lg:text-[4.2rem] text-balance">
+          <span class="block text-ewi-ink">WE DON'T WRITE</span>
+          <span class="block text-ewi-ink">SCRIPTS.</span>
+          <span class="block text-gradient-green mt-1">WE ENGINEER</span>
+          <span class="block text-gradient-green">VIRALITY.</span>
+        </h1>
+
+        <p class="mt-6 text-[15px] sm:text-[16px] text-ewi-muted leading-relaxed max-w-xl">
+          The first <span class="text-ewi-deep font-semibold">3 seconds</span> of your Instagram reel decide your future. Our <span class="text-ewi-deep font-semibold">112+ experts</span> deliver <span class="text-ewi-deep font-semibold">daily scripts</span> engineered for one purpose: <span class="text-ewi-deep font-semibold">explosive reach</span>.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <a href="#pricing" class="btn-primary group">
+            <span>Start With Free Trial</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </a>
+          <a href="#advantage" class="btn-ghost group">
+            <i data-lucide="play-circle" class="w-4 h-4 text-ewi-green"></i>
+            <span>See The Advantage</span>
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div class="flex items-center gap-2">
+            <div class="flex -space-x-2">
+              <div class="w-7 h-7 rounded-full bg-gradient-to-br from-ewi-green to-ewi-deep ring-2 ring-white flex items-center justify-center text-white text-[10px] font-bold">A</div>
+              <div class="w-7 h-7 rounded-full bg-gradient-to-br from-ewi-deep to-ewi-ink ring-2 ring-white flex items-center justify-center text-white text-[10px] font-bold">R</div>
+              <div class="w-7 h-7 rounded-full bg-gradient-to-br from-ewi-green to-ewi-ink ring-2 ring-white flex items-center justify-center text-white text-[10px] font-bold">P</div>
+              <div class="w-7 h-7 rounded-full bg-gradient-to-br from-ewi-mint to-ewi-green ring-2 ring-white flex items-center justify-center text-ewi-deep text-[10px] font-bold">+</div>
+            </div>
+            <div class="flex flex-col leading-tight">
+              <div class="flex items-center gap-0.5">
+                <i data-lucide="star" class="w-3 h-3 fill-ewi-green text-ewi-green"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-ewi-green text-ewi-green"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-ewi-green text-ewi-green"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-ewi-green text-ewi-green"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-ewi-green text-ewi-green"></i>
+              </div>
+              <span class="text-[11px] text-ewi-muted font-medium">112+ writers · 4.9/5 rating</span>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-ewi-green/20"></div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4 h-4 text-ewi-green"></i>
+            <span class="text-[12px] font-semibold text-ewi-ink">300% avg. reach growth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: REAL 3D SCENE -->
+      <div class="relative h-[500px] sm:h-[600px] lg:h-[640px]">
+        <div class="hero-scene">
+          <div class="hero-3d-stage" id="hero3DStage">
+
+            <!-- Layer 1: Background text (deep back) -->
+            <div class="layer-bg-text">EWI</div>
+
+            <!-- Layer 2: Glow (back) -->
+            <div class="layer-glow"></div>
+
+            <!-- Layer 3: 3D Phone Mockup -->
+            <div class="phone-3d" id="phone3D">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <div class="phone-notch"></div>
+
+                  <!-- Status bar -->
+                  <div class="phone-status">
+                    <span>9:41</span>
+                    <div class="flex items-center gap-1">
+                      <i data-lucide="signal" class="w-3 h-3"></i>
+                      <i data-lucide="wifi" class="w-3 h-3"></i>
+                      <i data-lucide="battery-full" class="w-4 h-4"></i>
+                    </div>
+                  </div>
+
+                  <!-- IG Header -->
+                  <div class="phone-ig-header">
+                    <div class="phone-ig-avatar">E</div>
+                    <div>
+                      <div class="phone-ig-user">expertwaveindia</div>
+                      <div class="text-[9px] text-ewi-muted">Original audio</div>
+                    </div>
+                    <span class="phone-ig-follow">Follow</span>
+                  </div>
+
+                  <!-- Reel video area (green gradient) -->
+                  <div class="phone-reel-area">
+                    <!-- Center play indicator -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center" style="transform: translate(-50%, -50%) translateZ(20px);">
+                      <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                    </div>
+                  </div>
+
+                  <!-- Script overlay (top layer) -->
+                  <div class="phone-script-overlay">
+                    <div class="phone-script-badge">LIVE SCRIPT PREVIEW</div>
+                    <div class="phone-script-hook">
+                      <div class="phone-script-hook-label">HOOK · 0-3s</div>
+                      <div class="phone-script-hook-text">"What if everything you knew about going viral was wrong?"</div>
+                    </div>
+                  </div>
+
+                  <!-- Caption -->
+                  <div class="phone-caption">
+                    <span class="phone-caption-user">@expertwaveindia</span> The 3-second rule that changed everything 🚀 #reels #viral
+                  </div>
+
+                  <!-- Actions (right side) -->
+                  <div class="phone-actions">
+                    <div class="phone-action">
+                      <div class="phone-action-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                      </div>
+                      <span class="phone-action-count">98.4K</span>
+                    </div>
+                    <div class="phone-action">
+                      <div class="phone-action-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                      </div>
+                      <span class="phone-action-count">2.1K</span>
+                    </div>
+                    <div class="phone-action">
+                      <div class="phone-action-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                      </div>
+                      <span class="phone-action-count">12K</span>
+                    </div>
+                    <div class="phone-action">
+                      <div class="phone-action-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom nav bar -->
+                  <div class="phone-nav-bar">
+                    <i data-lucide="home" class="phone-nav-item active"></i>
+                    <i data-lucide="search" class="phone-nav-item"></i>
+                    <i data-lucide="plus-square" class="phone-nav-item"></i>
+                    <i data-lucide="play-circle" class="phone-nav-item"></i>
+                    <i data-lucide="user" class="phone-nav-item"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating 3D cards around phone -->
+            <div class="float-3d-card float-soft" style="top: 8%; left: -2%; transform: translateZ(120px); animation-delay: 0.5s;">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center">
+                <i data-lucide="zap" class="w-4 h-4 text-white"></i>
+              </div>
+              <div>
+                <div class="text-[9px] font-bold text-ewi-muted uppercase tracking-wider">Hook Score</div>
+                <div class="text-[14px] font-black text-ewi-deep leading-none">95/100</div>
+              </div>
+            </div>
+
+            <div class="float-3d-card float-soft" style="top: 30%; right: -4%; transform: translateZ(140px); animation-delay: 1.2s;">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+              </div>
+              <div>
+                <div class="text-[9px] font-bold text-ewi-muted uppercase tracking-wider">Viral Score</div>
+                <div class="text-[14px] font-black text-ewi-deep leading-none">2.4M views</div>
+              </div>
+            </div>
+
+            <div class="float-3d-card float-soft" style="bottom: 18%; left: -4%; transform: translateZ(100px); animation-delay: 2s;">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-white"></i>
+              </div>
+              <div>
+                <div class="text-[9px] font-bold text-ewi-muted uppercase tracking-wider">Delivery</div>
+                <div class="text-[14px] font-black text-ewi-deep leading-none">Daily</div>
+              </div>
+            </div>
+
+            <div class="float-3d-card float-soft" style="bottom: 8%; right: 2%; transform: translateZ(130px); animation-delay: 0.8s;">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center">
+                <i data-lucide="badge-check" class="w-4 h-4 text-white"></i>
+              </div>
+              <div>
+                <div class="text-[9px] font-bold text-ewi-muted uppercase tracking-wider">EWI</div>
+                <div class="text-[14px] font-black text-ewi-deep leading-none">Verified</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <span class="text-[10px] font-bold text-ewi-muted uppercase tracking-[0.2em]">Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-ewi-green to-transparent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<section class="relative py-4 overflow-hidden glass-strong border-y border-ewi-green/15">
+  <div class="flex w-max animate-marquee">
+    <div class="flex items-center gap-10 pr-10">
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="instagram" class="w-4 h-4 text-ewi-green"></i> Instagram Reels</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="smartphone" class="w-4 h-4 text-ewi-green"></i> Short-Form Scripts</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="zap" class="w-4 h-4 text-ewi-green"></i> Hook Mastery</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="trending-up" class="w-4 h-4 text-ewi-green"></i> SEO-Optimized Captions</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="calendar-check" class="w-4 h-4 text-ewi-green"></i> Daily Delivery</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="brain" class="w-4 h-4 text-ewi-green"></i> Story Engineering</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+    </div>
+    <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="instagram" class="w-4 h-4 text-ewi-green"></i> Instagram Reels</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="smartphone" class="w-4 h-4 text-ewi-green"></i> Short-Form Scripts</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="zap" class="w-4 h-4 text-ewi-green"></i> Hook Mastery</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="trending-up" class="w-4 h-4 text-ewi-green"></i> SEO-Optimized Captions</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="calendar-check" class="w-4 h-4 text-ewi-green"></i> Daily Delivery</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+      <span class="flex items-center gap-2 whitespace-nowrap text-[12px] font-bold text-ewi-ink"><i data-lucide="brain" class="w-4 h-4 text-ewi-green"></i> Story Engineering</span>
+      <span class="w-1 h-1 rounded-full bg-ewi-green/60"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGE ===== -->
+<section id="advantage" class="relative py-20 sm:py-32 overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-ewi-green/8 blur-3xl rounded-full pointer-events-none"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-tint">
+        <span class="w-1.5 h-1.5 rounded-full bg-ewi-green ticker-dot"></span>
+        <span class="text-[11px] font-bold text-ewi-deep tracking-[0.18em] uppercase">The EWI Advantage</span>
+      </div>
+      <h2 class="mt-5 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[2.2rem] sm:text-[3.2rem] text-ewi-ink text-balance">
+        Numbers that <span class="text-gradient-green">whisper dominance.</span>
+      </h2>
+      <p class="mt-4 text-[15px] text-ewi-muted leading-relaxed max-w-2xl mx-auto">
+        We don't compete on price. We compete on outcomes. Every metric below is a quiet promise — your scripts are in the hands of people who've done this thousands of times.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="reveal glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green/20 to-ewi-green/5 flex items-center justify-center border border-ewi-green/20">
+            <i data-lucide="users" class="w-5 h-5 text-ewi-deep"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-green/60"></i>
+        </div>
+        <div class="font-display font-bold text-[2.6rem] sm:text-[3.2rem] leading-none text-gradient-green tabular-nums" data-counter="112" data-suffix="+">0+</div>
+        <div class="mt-2 text-[14px] font-bold text-ewi-ink">Expert Writers</div>
+        <div class="text-[11px] text-ewi-muted mt-1">Hand-picked, vetted, trained.</div>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green/20 to-ewi-green/5 flex items-center justify-center border border-ewi-green/20">
+            <i data-lucide="award" class="w-5 h-5 text-ewi-deep"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-green/60"></i>
+        </div>
+        <div class="font-display font-bold text-[2.6rem] sm:text-[3.2rem] leading-none text-gradient-green tabular-nums" data-counter="4" data-suffix="+">0+</div>
+        <div class="mt-2 text-[14px] font-bold text-ewi-ink">Years Experience</div>
+        <div class="text-[11px] text-ewi-muted mt-1">Perfecting the craft since 2020.</div>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green/20 to-ewi-green/5 flex items-center justify-center border border-ewi-green/20">
+            <i data-lucide="user-check" class="w-5 h-5 text-ewi-deep"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-green/60"></i>
+        </div>
+        <div class="font-display font-bold text-[2.6rem] sm:text-[3.2rem] leading-none text-gradient-green">∞</div>
+        <div class="mt-2 text-[14px] font-bold text-ewi-ink">Personal Guiders</div>
+        <div class="text-[11px] text-ewi-muted mt-1">1-on-1 strategist on every plan.</div>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green/20 to-ewi-green/5 flex items-center justify-center border border-ewi-green/20">
+            <i data-lucide="trending-up" class="w-5 h-5 text-ewi-deep"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-ewi-green/60"></i>
+        </div>
+        <div class="font-display font-bold text-[2.6rem] sm:text-[3.2rem] leading-none text-gradient-green tabular-nums" data-counter="300" data-suffix="%">0%</div>
+        <div class="mt-2 text-[14px] font-bold text-ewi-ink">Avg. Reach Growth</div>
+        <div class="text-[11px] text-ewi-muted mt-1">Measured across 1,200+ clients.</div>
+      </div>
+    </div>
+
+    <div class="reveal mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[12px] text-ewi-muted">
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-ewi-green"></i> 100% original scripts</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="calendar-check" class="w-3.5 h-3.5 text-ewi-green"></i> Daily delivery, every single day</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-ewi-green"></i> Unlimited revisions</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-ewi-green"></i> Full NDA on every project</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="relative py-20 sm:py-32 overflow-hidden bg-gradient-to-b from-white via-ewi-mint/5 to-white">
+  <div class="absolute top-1/2 -translate-y-1/2 -left-20 w-72 h-72 bg-ewi-green/10 blur-3xl rounded-full pointer-events-none"></div>
+  <div class="absolute top-1/3 -right-20 w-80 h-80 bg-ewi-green/8 blur-3xl rounded-full pointer-events-none"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-tint">
+        <i data-lucide="instagram" class="w-3.5 h-3.5 text-ewi-green"></i>
+        <span class="text-[11px] font-bold text-ewi-deep tracking-[0.18em] uppercase">What We Engineer · Instagram Only</span>
+      </div>
+      <h2 class="mt-5 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[2.2rem] sm:text-[3.2rem] text-ewi-ink text-balance">
+        Short-form scripts. <span class="text-gradient-green">One platform. One obsession.</span>
+      </h2>
+      <p class="mt-4 text-[15px] text-ewi-muted leading-relaxed max-w-2xl mx-auto">
+        We don't spread ourselves thin across YouTube, podcasts, or blogs. We do one thing and we do it better than anyone: <span class="text-ewi-deep font-semibold">Instagram short-form scripts that hook, hold, and convert.</span>
+      </p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div class="reveal glass-card rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center shadow-lg mb-4">
+          <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+        </div>
+        <h3 class="text-[17px] font-bold text-ewi-ink">Reel Scripts</h3>
+        <p class="mt-1.5 text-[13px] text-ewi-muted leading-relaxed">15-90 second scripts built around the 3-second hook rule. Engineered to loop, built to share, designed to make the algorithm fall in love with you.</p>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center shadow-lg mb-4">
+          <i data-lucide="type" class="w-5 h-5 text-white"></i>
+        </div>
+        <h3 class="text-[17px] font-bold text-ewi-ink">Caption Writing</h3>
+        <p class="mt-1.5 text-[13px] text-ewi-muted leading-relaxed">SEO-optimized captions that stop the scroll and drive saves, shares, and comments. Every word earns its place — no filler, no fluff.</p>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center shadow-lg mb-4">
+          <i data-lucide="hash" class="w-5 h-5 text-white"></i>
+        </div>
+        <h3 class="text-[17px] font-bold text-ewi-ink">Hashtag Strategy</h3>
+        <p class="mt-1.5 text-[13px] text-ewi-muted leading-relaxed">Niche-researched hashtag sets updated weekly. Mix of high-volume, mid-tier, and emerging tags so your reel hits the Explore page faster.</p>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center shadow-lg mb-4">
+          <i data-lucide="brain" class="w-5 h-5 text-white"></i>
+        </div>
+        <h3 class="text-[17px] font-bold text-ewi-ink">Hook Engineering</h3>
+        <p class="mt-1.5 text-[13px] text-ewi-muted leading-relaxed">The first 3 seconds decide everything. We engineer 5-10 hook variants per script — pick the one that fits your tone, test the rest on future reels.</p>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center shadow-lg mb-4">
+          <i data-lucide="message-square" class="w-5 h-5 text-white"></i>
+        </div>
+        <h3 class="text-[17px] font-bold text-ewi-ink">Story Scripts</h3>
+        <p class="mt-1.5 text-[13px] text-ewi-muted leading-relaxed">15-second story sequences for product drops, behind-the-scenes, and engagement polls. Built to drive DMs and profile visits.</p>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center shadow-lg mb-4">
+          <i data-lucide="line-chart" class="w-5 h-5 text-white"></i>
+        </div>
+        <h3 class="text-[17px] font-bold text-ewi-ink">Content Strategy</h3>
+        <p class="mt-1.5 text-[13px] text-ewi-muted leading-relaxed">Monthly content calendars engineered around trending audio, niche moments, and your brand's unique voice. Posted daily, never random.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING — PREMIUM 5-TIER ===== -->
+<section id="pricing" class="relative py-20 sm:py-32 overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-ewi-green/10 blur-3xl rounded-full pointer-events-none"></div>
+  <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(rgba(14,124,58,0.15) 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-tint">
+        <i data-lucide="zap" class="w-3.5 h-3.5 text-ewi-green"></i>
+        <span class="text-[11px] font-bold text-ewi-deep tracking-[0.18em] uppercase">The Price Revolution</span>
+      </div>
+      <h2 class="mt-5 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[2.2rem] sm:text-[3.4rem] text-ewi-ink text-balance">
+        Five tiers. <span class="text-gradient-green">Daily scripts. Zero guesswork.</span>
+      </h2>
+      <p class="mt-4 text-[15px] text-ewi-muted leading-relaxed max-w-2xl mx-auto">
+        Every plan delivers <span class="text-ewi-deep font-semibold">daily scripts</span>. Pick the tier that matches your stage — features scale up as you grow.
+      </p>
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="mt-14 pricing-scroll overflow-x-auto pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible">
+      <div class="flex gap-4 sm:gap-5 snap-x snap-mandatory sm:grid sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 min-w-min sm:min-w-0">
+
+        <!-- TIER 1: FREE TRIAL -->
+        <div class="pricing-card-snap pricing-card glass-card rounded-3xl p-6 flex-shrink-0 w-[290px] sm:w-auto sm:flex-initial flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div class="px-2.5 py-1 rounded-full bg-ewi-ink/8 border border-ewi-ink/15">
+              <span class="text-[9px] font-bold text-ewi-ink uppercase tracking-wider">Tier 01</span>
+            </div>
+            <i data-lucide="sparkle" class="w-4 h-4 text-ewi-muted"></i>
+          </div>
+          <h3 class="font-display text-[20px] font-bold text-ewi-ink">FREE TRIAL</h3>
+          <p class="text-[11px] text-ewi-muted mt-0.5">Test-drive the EWI engine.</p>
+
+          <div class="mt-5 mb-1 flex items-baseline gap-1">
+            <span class="font-display text-[42px] font-bold text-ewi-ink leading-none">₹0</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ewi-green/10 border border-ewi-green/20 self-start">
+            <i data-lucide="calendar" class="w-3 h-3 text-ewi-deep"></i>
+            <span class="text-[10px] font-bold text-ewi-deep uppercase tracking-wider">3 Days Validity</span>
+          </div>
+
+          <div class="mt-4 p-2.5 rounded-xl bg-gradient-to-r from-ewi-green/10 to-ewi-mint/10 border border-ewi-green/20">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-ewi-deep"></i>
+              <span class="text-[11px] font-bold text-ewi-deep">Daily Scripts</span>
+            </div>
+          </div>
+
+          <div class="glass-divider my-4"></div>
+
+          <ul class="flex-1">
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Daily Scripts</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Weekly Strategy Chat</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Audio / Trend Suggestions</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Best Posting Time</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Content Calendar</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Instagram Thumbnail</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Performance Tips</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Caption + Hashtags</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Content Ideas Bank</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Extra Bonus</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Personal Call Guidance</span></li>
+          </ul>
+
+          <a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20the%20FREE%20TRIAL%20plan.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-ghost w-full justify-center mt-5 !py-3 !text-[12px]">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            GET MORE INFORMATION
+          </a>
+        </div>
+
+        <!-- TIER 2: BASIC -->
+        <div class="pricing-card-snap pricing-card glass-card rounded-3xl p-6 flex-shrink-0 w-[290px] sm:w-auto sm:flex-initial flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div class="px-2.5 py-1 rounded-full bg-ewi-green/15 border border-ewi-green/30">
+              <span class="text-[9px] font-bold text-ewi-deep uppercase tracking-wider">Tier 02</span>
+            </div>
+            <i data-lucide="rocket" class="w-4 h-4 text-ewi-green"></i>
+          </div>
+          <h3 class="font-display text-[20px] font-bold text-ewi-ink">BASIC</h3>
+          <p class="text-[11px] text-ewi-muted mt-0.5">For the first-time creator.</p>
+
+          <div class="mt-5 mb-1 flex items-baseline gap-1">
+            <span class="font-display text-[42px] font-bold text-ewi-ink leading-none">₹1,499</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ewi-green/10 border border-ewi-green/20 self-start">
+            <i data-lucide="calendar" class="w-3 h-3 text-ewi-deep"></i>
+            <span class="text-[10px] font-bold text-ewi-deep uppercase tracking-wider">1 Month Validity</span>
+          </div>
+
+          <div class="mt-4 p-2.5 rounded-xl bg-gradient-to-r from-ewi-green/10 to-ewi-mint/10 border border-ewi-green/20">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-ewi-deep"></i>
+              <span class="text-[11px] font-bold text-ewi-deep">Daily Scripts</span>
+            </div>
+          </div>
+
+          <div class="glass-divider my-4"></div>
+
+          <ul class="flex-1">
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Daily Scripts</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Weekly Strategy Chat</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Audio / Trend Suggestions</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Best Posting Time</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Content Calendar</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Instagram Thumbnail</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Performance Tips</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Caption + Hashtags</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Content Ideas Bank</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Extra Bonus</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Personal Call Guidance</span></li>
+          </ul>
+
+          <a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20the%20BASIC%20plan.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-ghost w-full justify-center mt-5 !py-3 !text-[12px]">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            GET MORE INFORMATION
+          </a>
+        </div>
+
+        <!-- TIER 3: GROWTH -->
+        <div class="pricing-card-snap pricing-card glass-card rounded-3xl p-6 flex-shrink-0 w-[290px] sm:w-auto sm:flex-initial flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div class="px-2.5 py-1 rounded-full bg-ewi-green/15 border border-ewi-green/30">
+              <span class="text-[9px] font-bold text-ewi-deep uppercase tracking-wider">Tier 03</span>
+            </div>
+            <i data-lucide="trending-up" class="w-4 h-4 text-ewi-green"></i>
+          </div>
+          <h3 class="font-display text-[20px] font-bold text-ewi-ink">GROWTH</h3>
+          <p class="text-[11px] text-ewi-muted mt-0.5">For the scaling creator.</p>
+
+          <div class="mt-5 mb-1 flex items-baseline gap-1">
+            <span class="font-display text-[42px] font-bold text-ewi-ink leading-none">₹1,999</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ewi-green/10 border border-ewi-green/20 self-start">
+            <i data-lucide="calendar" class="w-3 h-3 text-ewi-deep"></i>
+            <span class="text-[10px] font-bold text-ewi-deep uppercase tracking-wider">1 Month Validity</span>
+          </div>
+
+          <div class="mt-4 p-2.5 rounded-xl bg-gradient-to-r from-ewi-green/10 to-ewi-mint/10 border border-ewi-green/20">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-ewi-deep"></i>
+              <span class="text-[11px] font-bold text-ewi-deep">Daily Scripts</span>
+            </div>
+          </div>
+
+          <div class="glass-divider my-4"></div>
+
+          <ul class="flex-1">
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Daily Scripts</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Weekly Strategy Chat</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Audio / Trend Suggestions</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Best Posting Time</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Content Calendar</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Instagram Thumbnail</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Performance Tips</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Caption + Hashtags</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Content Ideas Bank</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Extra Bonus</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Personal Call Guidance</span></li>
+          </ul>
+
+          <a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20the%20GROWTH%20plan.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-ghost w-full justify-center mt-5 !py-3 !text-[12px]">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            GET MORE INFORMATION
+          </a>
+        </div>
+
+        <!-- TIER 4: PRO -->
+        <div class="pricing-card-snap pricing-card glass-card rounded-3xl p-6 flex-shrink-0 w-[290px] sm:w-auto sm:flex-initial flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div class="px-2.5 py-1 rounded-full bg-ewi-green/15 border border-ewi-green/30">
+              <span class="text-[9px] font-bold text-ewi-deep uppercase tracking-wider">Tier 04</span>
+            </div>
+            <i data-lucide="crown" class="w-4 h-4 text-ewi-green"></i>
+          </div>
+          <h3 class="font-display text-[20px] font-bold text-ewi-ink">PRO</h3>
+          <p class="text-[11px] text-ewi-muted mt-0.5">For the full-time creator.</p>
+
+          <div class="mt-5 mb-1 flex items-baseline gap-1">
+            <span class="font-display text-[42px] font-bold text-ewi-ink leading-none">₹4,999</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ewi-green/10 border border-ewi-green/20 self-start">
+            <i data-lucide="calendar" class="w-3 h-3 text-ewi-deep"></i>
+            <span class="text-[10px] font-bold text-ewi-deep uppercase tracking-wider">3 Months Validity</span>
+          </div>
+
+          <div class="mt-4 p-2.5 rounded-xl bg-gradient-to-r from-ewi-green/10 to-ewi-mint/10 border border-ewi-green/20">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-ewi-deep"></i>
+              <span class="text-[11px] font-bold text-ewi-deep">Daily Scripts</span>
+            </div>
+          </div>
+
+          <div class="glass-divider my-4"></div>
+
+          <ul class="flex-1">
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Daily Scripts</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Weekly Strategy Chat</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Audio / Trend Suggestions</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Best Posting Time</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Content Calendar</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Instagram Thumbnail</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Performance Tips</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Caption + Hashtags</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Content Ideas Bank</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Extra Bonus</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap off"><i data-lucide="x" class="w-3 h-3 text-ewi-muted"></i></div><span class="feature-text off">Personal Call Guidance</span></li>
+          </ul>
+
+          <a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20the%20PRO%20plan.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-ghost w-full justify-center mt-5 !py-3 !text-[12px]">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            GET MORE INFORMATION
+          </a>
+        </div>
+
+        <!-- TIER 5: ELITE — MASTERPIECE -->
+        <div class="pricing-card-snap pricing-card featured glass-card rounded-3xl p-6 flex-shrink-0 w-[290px] sm:w-auto sm:flex-initial flex flex-col relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-white text-[9px] font-bold tracking-wider uppercase whitespace-nowrap shadow-lg" style="background: linear-gradient(135deg, #0E7C3A, #064E26);">
+            ★ MASTERPIECE PLAN
+          </div>
+          <div class="flex items-center justify-between mb-4 mt-1">
+            <div class="px-2.5 py-1 rounded-full text-white" style="background: linear-gradient(135deg, #0E7C3A, #064E26);">
+              <span class="text-[9px] font-bold uppercase tracking-wider">Tier 05</span>
+            </div>
+            <i data-lucide="gem" class="w-4 h-4 text-ewi-green"></i>
+          </div>
+          <h3 class="font-display text-[20px] font-bold text-ewi-ink">ELITE</h3>
+          <p class="text-[11px] text-ewi-muted mt-0.5">For the category leader.</p>
+
+          <div class="mt-5 mb-1 flex items-baseline gap-1">
+            <span class="font-display text-[42px] font-bold leading-none text-gradient-green">₹9,999</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full self-start" style="background: linear-gradient(135deg, rgba(14,124,58,0.15), rgba(16,185,129,0.15)); border: 1px solid rgba(14,124,58,0.3);">
+            <i data-lucide="calendar" class="w-3 h-3 text-ewi-deep"></i>
+            <span class="text-[10px] font-bold text-ewi-deep uppercase tracking-wider">1 Year Validity</span>
+          </div>
+
+          <div class="mt-4 p-2.5 rounded-xl bg-gradient-to-r from-ewi-green to-ewi-deep border border-ewi-green/30">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-white"></i>
+              <span class="text-[11px] font-bold text-white">Daily Scripts</span>
+            </div>
+          </div>
+
+          <div class="glass-divider my-4"></div>
+
+          <ul class="flex-1">
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Daily Scripts</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Weekly Strategy Chat</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Audio / Trend Suggestions</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Best Posting Time</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Content Calendar</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Instagram Thumbnail</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Performance Tips</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Caption + Hashtags</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Content Ideas Bank</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Extra Bonus</span></li>
+            <li class="feature-row"><div class="feature-icon-wrap on"><i data-lucide="check" class="w-3 h-3 text-white"></i></div><span class="feature-text on">Personal Call Guidance</span></li>
+          </ul>
+
+          <a href="https://wa.me/918756240922?text=Hi%20EWI%2C%20I%20want%20the%20ELITE%20plan.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-primary w-full justify-center mt-5 !py-3 !text-[12px]">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            GET MORE INFORMATION
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom info -->
+    <div class="mt-12 grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto reveal">
+      <div class="glass-tint rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ewi-green/15 flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-5 h-5 text-ewi-deep"></i>
+        </div>
+        <div>
+          <div class="text-[12px] font-bold text-ewi-ink">100% Original</div>
+          <div class="text-[10px] text-ewi-muted">Every script, written fresh.</div>
+        </div>
+      </div>
+      <div class="glass-tint rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ewi-green/15 flex items-center justify-center">
+          <i data-lucide="calendar-check" class="w-5 h-5 text-ewi-deep"></i>
+        </div>
+        <div>
+          <div class="text-[12px] font-bold text-ewi-ink">Daily Delivery</div>
+          <div class="text-[10px] text-ewi-muted">A fresh script in your inbox, every single day.</div>
+        </div>
+      </div>
+      <div class="glass-tint rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ewi-green/15 flex items-center justify-center">
+          <i data-lucide="refresh-cw" class="w-5 h-5 text-ewi-deep"></i>
+        </div>
+        <div>
+          <div class="text-[12px] font-bold text-ewi-ink">Unlimited Revisions</div>
+          <div class="text-[10px] text-ewi-muted">Until you absolutely love it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="relative py-20 sm:py-32 overflow-hidden bg-gradient-to-b from-white via-ewi-mint/8 to-white">
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-ewi-green/8 blur-3xl rounded-full pointer-events-none"></div>
+
+  <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-tint">
+        <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-ewi-green"></i>
+        <span class="text-[11px] font-bold text-ewi-deep tracking-[0.18em] uppercase">Wall of Love</span>
+      </div>
+      <h2 class="mt-5 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[2.2rem] sm:text-[3.2rem] text-ewi-ink text-balance">
+        Creators who stopped <span class="text-gradient-green">being ignored.</span>
+      </h2>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div class="reveal glass-card rounded-3xl p-6 relative">
+        <i data-lucide="quote" class="w-8 h-8 text-ewi-green/30 absolute top-4 right-4"></i>
+        <div class="flex items-center gap-0.5 mb-3">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+        </div>
+        <p class="text-[13.5px] text-ewi-ink leading-relaxed">"My IG was stuck at 8K followers for 14 months. After 3 months of EWI daily scripts, I crossed 120K. The hooks alone are worth 10x what they charge."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ewi-green to-ewi-deep flex items-center justify-center text-white font-bold text-sm">R</div>
+          <div>
+            <div class="text-[13px] font-bold text-ewi-ink">Rohit C.</div>
+            <div class="text-[11px] text-ewi-muted">Fashion Creator · 120K IG</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6 relative">
+        <i data-lucide="quote" class="w-8 h-8 text-ewi-green/30 absolute top-4 right-4"></i>
+        <div class="flex items-center gap-0.5 mb-3">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+        </div>
+        <p class="text-[13.5px] text-ewi-ink leading-relaxed">"I've used 6 scriptwriting agencies. EWI is the only one that actually understood my niche. The personal guider actually picks up the phone. Daily delivery is a game-changer."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ewi-deep to-ewi-ink flex items-center justify-center text-white font-bold text-sm">P</div>
+          <div>
+            <div class="text-[13px] font-bold text-ewi-ink">Priya M.</div>
+            <div class="text-[11px] text-ewi-muted">Finance Creator · 340K IG</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-6 relative">
+        <i data-lucide="quote" class="w-8 h-8 text-ewi-green/30 absolute top-4 right-4"></i>
+        <div class="flex items-center gap-0.5 mb-3">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-ewi-green text-ewi-green"></i>
+        </div>
+        <p class="text-[13.5px] text-ewi-ink leading-relaxed">"The ELITE plan paid for itself in 2 weeks. One reel they wrote hit 4.2M views. I've never had anything close to that before. Daily scripts mean I never run out of content."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ewi-mint to-ewi-green flex items-center justify-center text-ewi-deep font-bold text-sm">A</div>
+          <div>
+            <div class="text-[13px] font-bold text-ewi-ink">Aman D.</div>
+            <div class="text-[11px] text-ewi-muted">Tech Reviewer · 580K IG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="contact" class="relative py-20 sm:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-ewi-mint/20 via-white to-ewi-green/8 pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-ewi-green/12 blur-3xl rounded-full pointer-events-none"></div>
+
+  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+    <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-tint">
+      <span class="w-1.5 h-1.5 rounded-full bg-ewi-green ticker-dot"></span>
+      <span class="text-[11px] font-bold text-ewi-deep tracking-[0.18em] uppercase">Ready When You Are</span>
+    </div>
+    <h2 class="reveal mt-6 font-display font-bold tracking-[-0.04em] leading-[1.0] text-[2.4rem] sm:text-[3.6rem] text-ewi-ink text-balance">
+      Your next viral reel
+      <span class="block text-gradient-green">starts in 60 seconds.</span>
+    </h2>
+    <p class="reveal mt-5 text-[15px] text-ewi-muted leading-relaxed max-w-xl mx-auto">
+      Tap WhatsApp. Tell us your niche. Get a free sample hook within 24 hours. No contracts, no pressure — just proof.
+    </p>
+    <div class="reveal mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+      <a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20a%20free%20sample%20hook.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-primary group">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Chat on WhatsApp · Free Sample</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+      </a>
+      <a href="mailto:expertwaveindia@gmail.com" class="btn-ghost">
+        <i data-lucide="mail" class="w-4 h-4 text-ewi-green"></i>
+        <span>Email Us</span>
+      </a>
+    </div>
+    <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[12px] text-ewi-muted">
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-ewi-green"></i> +91 92347 99016</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-ewi-green"></i> +91 87562 40922</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-ewi-green"></i> expertwaveindia@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="relative pt-16 pb-8 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-white to-ewi-mint/10 pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[2px] bg-gradient-to-r from-transparent via-ewi-green/40 to-transparent"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="glass-strong rounded-[40px] p-8 sm:p-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <img src="https://i.ibb.co/qYBTdbfp/34249-modified.png" alt="EWI" class="w-10 h-10 rounded-full" />
+            <div>
+              <div class="text-[14px] font-bold text-ewi-ink">ExpertWaveIndia</div>
+              <div class="text-[10px] font-semibold text-ewi-green tracking-[0.18em] uppercase">EWI · Virality Engine</div>
+            </div>
+          </div>
+          <p class="text-[12.5px] text-ewi-muted leading-relaxed">
+            We don't write scripts. We engineer virality. India's premium Instagram scriptwriting agency for creators who refuse to be ignored.
+          </p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-ewi-ink uppercase tracking-wider mb-4">Navigate</div>
+          <ul class="space-y-2.5">
+            <li><a href="#advantage" class="text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">Advantage</a></li>
+            <li><a href="#services" class="text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">Services</a></li>
+            <li><a href="#pricing" class="text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">Pricing</a></li>
+            <li><a href="#testimonials" class="text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">Testimonials</a></li>
+            <li><a href="#contact" class="text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-ewi-ink uppercase tracking-wider mb-4">Services</div>
+          <ul class="space-y-2.5">
+            <li class="text-[12.5px] text-ewi-muted">Instagram Reel Scripts</li>
+            <li class="text-[12.5px] text-ewi-muted">Caption Writing</li>
+            <li class="text-[12.5px] text-ewi-muted">Hashtag Strategy</li>
+            <li class="text-[12.5px] text-ewi-muted">Hook Engineering</li>
+            <li class="text-[12.5px] text-ewi-muted">Story Scripts</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-ewi-ink uppercase tracking-wider mb-4">Get In Touch</div>
+          <ul class="space-y-3">
+            <li>
+              <a href="mailto:expertwaveindia@gmail.com" class="flex items-center gap-2 text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-ewi-green"></i>
+                expertwaveindia@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/919234799016" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-ewi-green"></i>
+                +91 92347 99016
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/918756240922" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-[12.5px] text-ewi-muted hover:text-ewi-green transition-colors">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-ewi-green"></i>
+                +91 87562 40922
+              </a>
+            </li>
+          </ul>
+          <a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20to%20know%20more.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="btn-primary w-full mt-5 !py-2.5 !text-[11px]">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            Chat Now
+          </a>
+        </div>
+      </div>
+
+      <div class="glass-divider my-8"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-[11px] text-ewi-muted">
+          © 2024 ExpertWaveIndia. All rights reserved. · Engineered for virality.
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/919234799016" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-ewi-green/10 hover:bg-ewi-green/20 flex items-center justify-center transition-colors" aria-label="WhatsApp">
+            <i data-lucide="message-circle" class="w-4 h-4 text-ewi-deep"></i>
+          </a>
+          <a href="mailto:expertwaveindia@gmail.com" class="w-9 h-9 rounded-full bg-ewi-green/10 hover:bg-ewi-green/20 flex items-center justify-center transition-colors" aria-label="Email">
+            <i data-lucide="mail" class="w-4 h-4 text-ewi-deep"></i>
+          </a>
+          <a href="#top" class="w-9 h-9 rounded-full bg-ewi-green/10 hover:bg-ewi-green/20 flex items-center justify-center transition-colors" aria-label="Back to top">
+            <i data-lucide="arrow-up" class="w-4 h-4 text-ewi-deep"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/919234799016?text=Hi%20EWI%2C%20I%20want%20to%20know%20more.%20Let%27s%20grow%20my%20reach." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+    <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.712zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  </svg>
+</a>
+
+<script>
+  if (window.lucide) lucide.createIcons();
+
+  // ===== PRELOADER =====
+  function runPreloader() {
+    const counter = document.getElementById('preloaderCounter');
+    const bar = document.getElementById('preloaderBar');
+    const glow = document.getElementById('preloaderGlow');
+    const logo = document.getElementById('preloaderLogo');
+    const preloader = document.getElementById('preloader');
+    const mainContent = document.getElementById('mainContent');
+
+    const tl = gsap.timeline({
+      onComplete: () => { document.body.classList.remove('preloading'); }
+    });
+
+    const obj = { val: 0 };
+    tl.to(obj, {
+      val: 100, duration: 2.6, ease: "power2.inOut",
+      onUpdate: () => {
+        const v = Math.floor(obj.val);
+        counter.textContent = String(v).padStart(2, '0');
+        bar.style.width = v + '%';
+      }
+    });
+    tl.to(glow, { opacity: 1, duration: 0.6, ease: "power2.out" }, "-=0.6")
+      .to(logo, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.7)" }, "-=0.4")
+      .to(logo, { scale: 1.15, filter: "drop-shadow(0 0 40px rgba(14,124,58,0.9))", duration: 0.4, ease: "power2.inOut" })
+      .to(logo, { scale: 1, filter: "drop-shadow(0 0 20px rgba(14,124,58,0.4))", duration: 0.3, ease: "power2.out" });
+    tl.to(counter, { opacity: 0, scale: 1.4, duration: 0.5, ease: "power2.in" }, "-=0.2");
+    tl.to(preloader, {
+      scale: 1.15, opacity: 0, duration: 0.9, ease: "power3.inOut",
+      onComplete: () => {
+        preloader.style.display = 'none';
+        runHeroAnimations();
+      }
+    }, "-=0.1");
+    tl.to(mainContent, { opacity: 1, duration: 0.6, ease: "power2.out" }, "-=0.7");
+  }
+
+  function runHeroAnimations() {
+    const tl = gsap.timeline();
+    tl.from("h1 span.block", { y: 60, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out" })
+      .from("section#top p", { y: 24, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
+      .from("section#top .btn-primary, section#top .btn-ghost", { y: 20, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }, "-=0.5")
+      .from(".phone-3d", { scale: 0.85, opacity: 0, rotateY: 30, duration: 1.2, ease: "power3.out" }, "-=1.2")
+      .from(".float-3d-card", { scale: 0.5, opacity: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1.7)" }, "-=0.8");
+  }
+
+  // ===== LENIS =====
+  function initLenis() {
+    if (!window.Lenis) return;
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false,
+    });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    if (window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+  }
+
+  // ===== MESH BLOBS =====
+  function initMesh() {
+    const blobs = ['blob1', 'blob2', 'blob3'].map(id => document.getElementById(id)).filter(Boolean);
+    if (!blobs.length) return;
+    let tx = window.innerWidth/2, ty = window.innerHeight/2;
+    let mx = tx, my = ty;
+    window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    function animate() {
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      const cx = window.innerWidth/2, cy = window.innerHeight/2;
+      const dx = (mx - cx) / cx, dy = (my - cy) / cy;
+      blobs.forEach((b, i) => {
+        gsap.to(b, { x: dx * 80 * (i+1) * 0.5, y: dy * 80 * (i+1) * 0.5, duration: 1.2, ease: "power2.out", overwrite: 'auto' });
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+
+  // ===== HERO 3D SCENE — MOUSE FOLLOW =====
+  function init3DScene() {
+    const stage = document.getElementById('hero3DStage');
+    if (!stage) return;
+    if (!window.matchMedia('(min-width: 1024px)').matches) return;
+
+    let tX = 0, tY = 0, cX = 0, cY = 0;
+    window.addEventListener('mousemove', (e) => {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;
+      const dy = (e.clientY - cy) / cy;
+      tY = dx * 15;
+      tX = -dy * 10;
+    });
+    function animate() {
+      cX += (tX - cX) * 0.06;
+      cY += (tY - cY) * 0.06;
+      stage.style.transform = `rotateX(${cX}deg) rotateY(${cY}deg)`;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+
+  // ===== SCROLL REVEAL =====
+  function initReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  // ===== COUNTERS =====
+  function initCounters() {
+    const counters = document.querySelectorAll('[data-counter]');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.counter);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1800;
+          const start = performance.now();
+          const animate = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(animate);
+          };
+          requestAnimationFrame(animate);
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => obs.observe(c));
+  }
+
+  // ===== SCROLLTRIGGER =====
+  function initScrollTriggers() {
+    if (!window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('section h2').forEach(h2 => {
+      gsap.from(h2, {
+        y: 30, opacity: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: h2, start: 'top 85%', toggleActions: 'play none none reverse' }
+      });
+    });
+  }
+
+  // ===== MOBILE DRAWER =====
+  function initDrawer() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const closeBtn = document.getElementById('closeMobileDrawer');
+    const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('mobileDrawerBackdrop');
+    if (!btn) return;
+    const open = () => {
+      drawer.classList.remove('translate-x-full');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    };
+    btn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    backdrop.addEventListener('click', close);
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', close));
+  }
+
+  // ===== WHATSAPP RANDOM REDIRECT =====
+  // Both numbers — click any WhatsApp link and it randomly picks one
+  const EWI_NUMBERS = ['919234799016', '918756240922'];
+  function initWhatsAppRandom() {
+    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Extract the message text from the original URL (if any)
+        const originalUrl = this.getAttribute('href');
+        let message = '';
+        const qIndex = originalUrl.indexOf('?');
+        if (qIndex !== -1) {
+          const params = new URLSearchParams(originalUrl.substring(qIndex + 1));
+          message = params.get('text') || '';
+        }
+        // Pick a random number
+        const randomNum = EWI_NUMBERS[Math.floor(Math.random() * EWI_NUMBERS.length)];
+        // Build the new URL
+        const newUrl = message
+          ? `https://wa.me/${randomNum}?text=${encodeURIComponent(message)}`
+          : `https://wa.me/${randomNum}`;
+        // Open in new tab
+        window.open(newUrl, '_blank', 'noopener,noreferrer');
+      });
+    });
+  }
+
+  // ===== INIT =====
+  window.addEventListener('load', () => {
+    if (window.lucide) lucide.createIcons();
+    setTimeout(() => { runPreloader(); }, 200);
+    initLenis();
+    initMesh();
+    init3DScene();
+    initReveal();
+    initCounters();
+    initScrollTriggers();
+    initDrawer();
+    initWhatsAppRandom();
+  });
+</script>
+
+</body>
+</html>
